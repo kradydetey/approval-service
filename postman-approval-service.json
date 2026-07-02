@@ -1,0 +1,150 @@
+{
+  "info": {
+    "name": "Approval Service API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/health",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Create Approval Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "X-Workspace-Id", "value": "ws_1"},
+          {"key": "X-User-Id", "value": "usr_1"},
+          {"key": "X-User-Actions", "value": "approval:create,approval:read"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceType\": \"publication\",\n  \"sourceId\": \"pub_123\",\n  \"title\": \"Instagram reel draft\",\n  \"description\": \"Needs final approval\",\n  \"reviewerUserIds\": [\"usr_1\", \"usr_2\"]\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/workspaces/ws_1/approval-requests",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["api", "v1", "workspaces", "ws_1", "approval-requests"]
+        }
+      }
+    },
+    {
+      "name": "List Approval Requests",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "X-Workspace-Id", "value": "ws_1"},
+          {"key": "X-User-Id", "value": "usr_1"},
+          {"key": "X-User-Actions", "value": "approval:read"}
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/workspaces/ws_1/approval-requests",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["api", "v1", "workspaces", "ws_1", "approval-requests"]
+        }
+      }
+    },
+    {
+      "name": "Get One Approval Request",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "X-Workspace-Id", "value": "ws_1"},
+          {"key": "X-User-Id", "value": "usr_1"},
+          {"key": "X-User-Actions", "value": "approval:read"}
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/workspaces/ws_1/approval-requests/{{request_id}}",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["api", "v1", "workspaces", "ws_1", "approval-requests", "{{request_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Approve Approval Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "X-Workspace-Id", "value": "ws_1"},
+          {"key": "X-User-Id", "value": "usr_2"},
+          {"key": "X-User-Actions", "value": "approval:decide"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"comment\": \"Approved\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/workspaces/ws_1/approval-requests/{{request_id}}/approve",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["api", "v1", "workspaces", "ws_1", "approval-requests", "{{request_id}}", "approve"]
+        }
+      }
+    },
+    {
+      "name": "Reject Approval Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "X-Workspace-Id", "value": "ws_1"},
+          {"key": "X-User-Id", "value": "usr_2"},
+          {"key": "X-User-Actions", "value": "approval:decide"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"Brand tone is wrong\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/workspaces/ws_1/approval-requests/{{request_id}}/reject",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["api", "v1", "workspaces", "ws_1", "approval-requests", "{{request_id}}", "reject"]
+        }
+      }
+    },
+    {
+      "name": "Cancel Approval Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "X-Workspace-Id", "value": "ws_1"},
+          {"key": "X-User-Id", "value": "usr_2"},
+          {"key": "X-User-Actions", "value": "approval:cancel"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"Draft was removed\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/workspaces/ws_1/approval-requests/{{request_id}}/cancel",
+          "protocol": "http",
+          "host": ["127.0.0.1"],
+          "port": "8000",
+          "path": ["api", "v1", "workspaces", "ws_1", "approval-requests", "{{request_id}}", "cancel"]
+        }
+      }
+    }
+  ]
+}
